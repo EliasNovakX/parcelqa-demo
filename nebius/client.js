@@ -5,8 +5,11 @@ let pending
 module.exports = function updateGuidance(states, lang) {
   const root = document.getElementById('guidance')
   const endpoint = root.dataset.endpoint
-  if (!endpoint) return
   pending?.abort()
+  if (!states || !endpoint) {
+    root.hidden = true
+    return
+  }
   const button = root.querySelector('#advise')
   const advice = root.querySelector('#advice')
   const badge = root.querySelector('#model-badge')

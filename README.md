@@ -4,9 +4,17 @@
 
 **Rate change** replays a Shopify development store test. Each row adds 100 g of packaging. The 900 g item reaches exactly 1,000 g, where the expected rate changes from ¥500 to ¥800. Two carts were quoted ¥900. **Verify the fix** replays the corrected quotes. **Try your rates** checks your own numbers locally.
 
+## Check a real rate table in v3
+
+Choose **Try your rates**, select your checkout currency and enter the packaging weight, base price and thresholds in grams. Each new price starts at its threshold. ParcelQA generates one-item carts just below, exactly at and just above each threshold. Shared weights appear once. Changing weights clears previous quotes.
+
+For example, set a 2,000 g threshold and 150 g packaging. Compare 1,849 g, 1,850 g and 1,851 g items using the same destination and shipping service. Enter 0 for free shipping. Leave a quote blank if the service was missing. Recheck with the same rules to see what changed. Save one test on this device, export the full report or download the rate table for the separate Shopify monitor.
+
+The public demo never connects to a merchant account or places an order. It covers single-package, weight-based rates. The event script counts visits.
+
 ## Optional Nebius advice
 
-**Status at v2 release — the live demo runs the rate checks locally. Model advice is disabled. The tests use simulated responses. No live Token Factory usage is claimed.**
+**At v3 release the demo runs locally in the browser. Model advice is disabled. The tests use simulated responses. No live Token Factory usage is claimed.** If enabled, advice is limited to the development store replay.
 
 - [Browser code](nebius/client.js) is bundled into [the demo](index.html). When enabled, **Suggest next checks** sends only the language and three outcomes, for example `{"lang":"en","states":["pass","over","over"]}`.
 - [Worker](nebius/worker.mjs) calls [Nebius Token Factory](https://api.tokenfactory.nebius.com/v1/chat/completions) for two concrete checks a merchant can try. It never changes the verdicts. The badge shows the model, round-trip latency and completion tokens divided by elapsed seconds when usage is returned.
@@ -14,7 +22,7 @@
 
 ## Activate only with verified free credits
 
-1. Confirm [Token Factory credits](https://dev.nebius.com/builders) are active and [billing](https://docs.tokenfactory.nebius.com/other-capabilities/billing) cannot charge you. If uncertain, leave the integration off.
+1. Confirm [Token Factory credits](https://dev.nebius.com/builders) are active and [billing](https://docs.tokenfactory.nebius.com/other-capabilities/billing-new) cannot charge you. If uncertain, leave the integration off.
 2. [Deploy the Worker subdirectory to Cloudflare](https://deploy.workers.cloudflare.com/?url=https://github.com/EliasNovakX/parcelqa-demo/tree/main/nebius) on Workers Free, or run `npx wrangler@4 deploy` inside `nebius`. The [configuration](nebius/wrangler.jsonc) provisions a SQLite Durable Object. The Worker starts disabled.
 3. In the Worker's **Settings → Variables and Secrets**, add `NEBIUS_API_KEY` as a [secret](https://developers.cloudflare.com/workers/configuration/secrets/), `NEBIUS_MODEL_ID` as the exact ID of an active open chat model, and `NEBIUS_ENABLED` as the text `true`. Never put keys in HTML, Git or URLs.
 4. In `index.html` replace `data-endpoint=""` with `data-endpoint="https://parcelqa-nebius.<your-subdomain>.workers.dev/explain"` using your deployed URL. Publish the page. The Worker allows the original GitHub Pages origin. For a fork, update `origin` in the Worker.
