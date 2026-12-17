@@ -1,6 +1,20 @@
 # ParcelQA · Shopify shipping rate checks
 
-[Try the guest demo](https://eliasnovakx.github.io/parcelqa-demo/) · [中文](https://eliasnovakx.github.io/parcelqa-demo/?lang=zh)
+[Try the two-item check](https://eliasnovakx.github.io/parcelqa-demo/?test=pair) · [中文](https://eliasnovakx.github.io/parcelqa-demo/?test=pair&lang=zh)
+
+## Two-item shipping in v4
+
+Check whether two products that should ship together get the right rate. **Stacked rates** simulates a ¥1,300 quote for a parcel that should cost ¥800. **Missing rate** simulates losing the selected service. Choose **Shopify replay** to see anonymized quotes recorded in a Japanese development store on December 17, 2026. The embedded app queried Shopify with test carts and placed no orders.
+
+| Cart | Total with one 100 g package | Sum of individual quotes | Shopify combined quote |
+| --- | ---: | ---: | ---: |
+| 899 g + 900 g | 1,899 g | ¥1,300 | ¥800 |
+| 899 g + 899 g | 1,898 g | ¥1,000 | ¥800 |
+| 900 g + 900 g | 1,900 g | ¥1,600 | ¥800 |
+
+Edit the weights, packaging, currency and quotes to run a local check. Use a single destination, service and two-tier rate table. If the combined quote matches the sum of the individual quotes, check the shipping profiles and locations before drawing conclusions. Export the results to CSV to distinguish manual checks, simulations and store replays.
+
+## Single-item checks
 
 **Rate change** replays a Shopify development store test. Each row adds 100 g of packaging. The 900 g item reaches exactly 1,000 g, where the expected rate changes from ¥500 to ¥800. Two carts were quoted ¥900. **Verify the fix** replays the corrected quotes. **Try your rates** checks your own numbers locally.
 
@@ -14,7 +28,7 @@ The public demo never connects to a merchant account or places an order. It cove
 
 ## Optional Nebius advice
 
-**At v3 release the demo runs locally in the browser. Model advice is disabled. The tests use simulated responses. No live Token Factory usage is claimed.** If enabled, advice is limited to the development store replay.
+**At v4 release the demo runs locally in the browser. Model advice is disabled. The tests use simulated responses. No live Token Factory usage is claimed.** If enabled, advice is limited to the single-item development store replay.
 
 - [Browser code](nebius/client.js) is bundled into [the demo](index.html). When enabled, **Suggest next checks** sends only the language and three outcomes, for example `{"lang":"en","states":["pass","over","over"]}`.
 - [Worker](nebius/worker.mjs) calls [Nebius Token Factory](https://api.tokenfactory.nebius.com/v1/chat/completions) for two concrete checks a merchant can try. It never changes the verdicts. The badge shows the model, round-trip latency and completion tokens divided by elapsed seconds when usage is returned.
