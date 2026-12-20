@@ -1,6 +1,12 @@
 # ParcelQA · Shopify shipping rate checks
 
-[Try the two-item check](https://eliasnovakx.github.io/parcelqa-demo/?test=pair) · [中文](https://eliasnovakx.github.io/parcelqa-demo/?test=pair&lang=zh)
+[Try the rate change](https://eliasnovakx.github.io/parcelqa-demo/) · [中文](https://eliasnovakx.github.io/parcelqa-demo/?lang=zh) · [Check two items together](https://eliasnovakx.github.io/parcelqa-demo/?test=pair)
+
+## Test cart totals in v5
+
+The 999 g cart matches its target. The 1,000 g and 1,001 g carts each cost ¥100 too much, for **¥200 overcharged across three test carts**. Choose **Verify the fix** to see both totals return to zero.
+
+In **Try your rates**, overcharges and undercharges are added separately across the full test, even when you filter the table. Enter 0 for free shipping. A missing quote is counted separately and excluded from both amounts. These totals describe the quotes you checked, not revenue from actual orders.
 
 ## Two-item shipping in v4
 
